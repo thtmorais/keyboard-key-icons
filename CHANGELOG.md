@@ -1,4 +1,6 @@
 CHANGELOG
 ---
 
+### [0.1.0] - Replaced third-party 212 Keyboard OTF font with 105 original MIT-licensed SVG keyboard key icons (`src/svg/`), pure CSS `mask-image` stylesheets supporting `<kbd>`, `<i>`, and `<span>` tags, and a zero-dependency build script (`scripts/build.mjs`) - (GitLab: [thtmorais](https://gitlab.com/thtmorais) / GitHub: [thtmorais](https://github.com/thtmorais))
+
 ### [0.0.1] - Keyboard Key Icons (with 212 Keyboard by 212 Fonts) - (GitLab: [thtmorais](https://gitlab.com/thtmorais) / GitHub: [thtmorais](https://github.com/thtmorais))

@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-## Font License
-
-The font "212 Keyboard" by "212 Fonts" is used in this project. It is subject to a different license and is not covered by the MIT License above.
-
-**Font Usage Restrictions:**
-
-*   Totally free for Personal and Small Commercial Use.
-*   Please DO NOT resell the font.
-
-Please respect the font author's licensing terms.

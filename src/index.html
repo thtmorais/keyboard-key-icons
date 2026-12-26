@@ -13,7 +13,7 @@
             <div class="card-body p-5">
                 <header class="text-center mb-5">
                     <h1>Keyboard Key Icons</h1>
-                    <p class="lead text-muted">A simple, lightweight CSS icon library for displaying keyboard keys.</p>
+                    <p class="lead text-muted">A simple, lightweight CSS &amp; SVG icon library for displaying keyboard keys.</p>
                 </header>
 
                 <main>
@@ -30,26 +30,26 @@
                     <section id="basic-usage" class="mb-5">
                         <h2 class="border-bottom pb-2 mb-3">Basic Usage</h2>
 
-                        <p>To use an icon, add an <code>&lt;i&gt;</code> element with the class corresponding to the key you want to display. For example, to display the "A" key, you would use the following code:</p>
+                        <p>To use an icon, add a semantic <code>&lt;kbd&gt;</code> element with the class corresponding to the key you want to display. (You can also use <code>&lt;i&gt;</code> or <code>&lt;span&gt;</code> identically.) For example, to display the "A" key:</p>
 
                         <div class="mb-3">
-                            <i class="key-a"></i>
+                            <kbd class="key-a"></kbd>
                         </div>
 
                         <div class="code-block mb-4">
-                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;i class="key-a"&gt;&lt;/i&gt;</code></pre>
+                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;kbd class="key-a"&gt;&lt;/kbd&gt;</code></pre>
                         </div>
 
                         <h3 class="h5">Sizing</h3>
 
-                        <p>You can change the size of the icons by adding the appropriate class to the <code>&lt;i&gt;</code> element. For example, to use a larger size, you can add the <code>.key-lg</code> class:</p>
+                        <p>You can change the size of the icons by adding the appropriate class to the <code>&lt;kbd&gt;</code> (or <code>&lt;i&gt;</code>) element. For example, to use a larger size, you can add the <code>.key-lg</code> class:</p>
 
                         <h5 class="h5">Relative size guide:</h5>
 
                         <p>Example: </p>
 
                         <div class="code-block mb-4">
-                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;i class="key-a key-lg"&gt;&lt;/i&gt;</code></pre>
+                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;kbd class="key-a key-lg"&gt;&lt;/kbd&gt;</code></pre>
                         </div>
 
                         <div class="row row-cols-1 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-0 text-center py-3">
@@ -58,7 +58,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-xxs"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-xxs"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -66,7 +66,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-xs"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-xs"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -74,7 +74,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-sm"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-sm"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -82,7 +82,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-lg"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-lg"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -90,7 +90,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-xl"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-xl"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -98,7 +98,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-xxl"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-xxl"></kbd></div>
                             </div>
                         </div>
 
@@ -107,7 +107,7 @@
                         <p>Example: </p>
 
                         <div class="code-block mb-4">
-                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;i class="key-a key-lg"&gt;&lt;/i&gt;</code></pre>
+                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;kbd class="key-a key-3x"&gt;&lt;/kbd&gt;</code></pre>
                         </div>
 
                         <div class="row row-cols-1 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-0 text-center py-3">
@@ -116,7 +116,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-1x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-1x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -124,7 +124,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-2x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-2x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -132,7 +132,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-3x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-3x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -140,7 +140,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-4x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-4x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -148,7 +148,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-5x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-5x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -156,7 +156,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-6x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-6x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -164,7 +164,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-7x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-7x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -172,7 +172,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-8x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-8x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -180,7 +180,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-9x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-9x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -188,7 +188,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-10x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-10x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -196,7 +196,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-11x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-11x"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -204,16 +204,16 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-b key-12x"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-b key-12x"></kbd></div>
                             </div>
                         </div>
 
                         <h3 class="h5">Coloring</h3>
 
-                        <p>You can change the color of the icons by applying a <code>text-*</code> (Boostrap classes) class to the <code>&lt;i&gt;</code> element.</p>
+                        <p>You can change the color of the icons by applying a <code>text-*</code> (Bootstrap classes) class or any CSS <code>color</code> property to the element.</p>
 
                         <div class="code-block">
-                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;i class="key-c key-3x text-danger"&gt;&lt;/i&gt;<br>&lt;i class="key-c key-3x text-warning"&gt;&lt;/i&gt;<br>&lt;i class="key-c key-3x text-primary"&gt;&lt;/i&gt;</code></pre>
+                            <pre class="bg-dark text-white p-3 rounded"><code>&lt;kbd class="key-c key-3x text-danger"&gt;&lt;/kbd&gt;<br>&lt;kbd class="key-c key-3x text-warning"&gt;&lt;/kbd&gt;<br>&lt;kbd class="key-c key-3x text-primary"&gt;&lt;/kbd&gt;</code></pre>
                         </div>
 
                         <div class="row row-cols-1 row-cols-sm-3 g-0 text-center py-3">
@@ -222,7 +222,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-c key-3x text-danger"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-c key-3x text-danger"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -230,7 +230,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-c key-3x text-warning"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-c key-3x text-warning"></kbd></div>
                             </div>
 
                             <div class="col border py-2 d-flex flex-column">
@@ -238,7 +238,7 @@
 
                                 <hr class="w-100">
 
-                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><i class="key-c key-3x text-primary"></i></div>
+                                <div class="flex-grow-1 d-flex align-items-center justify-content-center"><kbd class="key-c key-3x text-primary"></kbd></div>
                             </div>
                         </div>
                     </section>
@@ -253,7 +253,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-a"></i>
+                                                <kbd class="key-a"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -265,7 +265,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-b"></i>
+                                                <kbd class="key-b"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -277,7 +277,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-c"></i>
+                                                <kbd class="key-c"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -289,7 +289,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-d"></i>
+                                                <kbd class="key-d"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -301,7 +301,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-e"></i>
+                                                <kbd class="key-e"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -313,7 +313,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f"></i>
+                                                <kbd class="key-f"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -325,7 +325,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-g"></i>
+                                                <kbd class="key-g"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -337,7 +337,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-h"></i>
+                                                <kbd class="key-h"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -349,7 +349,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-i"></i>
+                                                <kbd class="key-i"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -361,7 +361,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-j"></i>
+                                                <kbd class="key-j"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -373,7 +373,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-k"></i>
+                                                <kbd class="key-k"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -385,7 +385,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-l"></i>
+                                                <kbd class="key-l"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -397,7 +397,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-m"></i>
+                                                <kbd class="key-m"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -409,7 +409,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-n"></i>
+                                                <kbd class="key-n"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -421,7 +421,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-o"></i>
+                                                <kbd class="key-o"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -433,7 +433,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-p"></i>
+                                                <kbd class="key-p"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -445,7 +445,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-q"></i>
+                                                <kbd class="key-q"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -457,7 +457,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-r"></i>
+                                                <kbd class="key-r"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -469,7 +469,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-s"></i>
+                                                <kbd class="key-s"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -481,7 +481,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-t"></i>
+                                                <kbd class="key-t"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -493,7 +493,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-u"></i>
+                                                <kbd class="key-u"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -505,7 +505,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-v"></i>
+                                                <kbd class="key-v"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -517,7 +517,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-w"></i>
+                                                <kbd class="key-w"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -529,7 +529,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-x"></i>
+                                                <kbd class="key-x"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -541,7 +541,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-y"></i>
+                                                <kbd class="key-y"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -553,7 +553,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-z"></i>
+                                                <kbd class="key-z"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -571,7 +571,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-0"></i>
+                                                <kbd class="key-0"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -583,7 +583,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-1"></i>
+                                                <kbd class="key-1"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -595,7 +595,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-2"></i>
+                                                <kbd class="key-2"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -607,7 +607,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-3"></i>
+                                                <kbd class="key-3"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -619,7 +619,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-4"></i>
+                                                <kbd class="key-4"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -631,7 +631,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-5"></i>
+                                                <kbd class="key-5"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -643,7 +643,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-6"></i>
+                                                <kbd class="key-6"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -655,7 +655,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-7"></i>
+                                                <kbd class="key-7"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -667,7 +667,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-8"></i>
+                                                <kbd class="key-8"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -679,7 +679,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-9"></i>
+                                                <kbd class="key-9"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -697,7 +697,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-enter"></i>
+                                                <kbd class="key-enter"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -709,7 +709,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-alt"></i>
+                                                <kbd class="key-alt"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -721,7 +721,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-ctrl"></i>
+                                                <kbd class="key-ctrl"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -733,7 +733,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-fn"></i>
+                                                <kbd class="key-fn"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -745,7 +745,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-tab"></i>
+                                                <kbd class="key-tab"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -757,7 +757,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-caps-lock"></i>
+                                                <kbd class="key-caps-lock"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -769,7 +769,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-shift"></i>
+                                                <kbd class="key-shift"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -781,7 +781,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-backspace"></i>
+                                                <kbd class="key-backspace"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -793,7 +793,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-insert"></i>
+                                                <kbd class="key-insert"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -805,7 +805,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-home"></i>
+                                                <kbd class="key-home"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -817,7 +817,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-delete"></i>
+                                                <kbd class="key-delete"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -829,7 +829,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-end"></i>
+                                                <kbd class="key-end"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -841,7 +841,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-esc"></i>
+                                                <kbd class="key-esc"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -853,7 +853,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-command"></i>
+                                                <kbd class="key-command"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -865,7 +865,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-option"></i>
+                                                <kbd class="key-option"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -877,7 +877,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-num-lock"></i>
+                                                <kbd class="key-num-lock"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -889,7 +889,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-arrow-up"></i>
+                                                <kbd class="key-arrow-up"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -901,7 +901,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-arrow-down"></i>
+                                                <kbd class="key-arrow-down"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -913,7 +913,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-arrow-left"></i>
+                                                <kbd class="key-arrow-left"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -925,7 +925,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-arrow-right"></i>
+                                                <kbd class="key-arrow-right"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -937,7 +937,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-page-up"></i>
+                                                <kbd class="key-page-up"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -949,7 +949,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-page-down"></i>
+                                                <kbd class="key-page-down"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -961,7 +961,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-space"></i>
+                                                <kbd class="key-space"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -973,7 +973,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-print-screen"></i>
+                                                <kbd class="key-print-screen"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -985,7 +985,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-windows"></i>
+                                                <kbd class="key-windows"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1003,7 +1003,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-dollar"></i>
+                                                <kbd class="key-dollar"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1015,7 +1015,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-plus"></i>
+                                                <kbd class="key-plus"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1027,7 +1027,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-hyphen-or-minus"></i>
+                                                <kbd class="key-hyphen-or-minus"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1039,7 +1039,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-asterisk"></i>
+                                                <kbd class="key-asterisk"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1051,7 +1051,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-slash"></i>
+                                                <kbd class="key-slash"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1063,7 +1063,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-equal"></i>
+                                                <kbd class="key-equal"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1075,7 +1075,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-percent"></i>
+                                                <kbd class="key-percent"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1087,7 +1087,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-double-quotes"></i>
+                                                <kbd class="key-double-quotes"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1099,7 +1099,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-single-quotes"></i>
+                                                <kbd class="key-single-quotes"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1111,7 +1111,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-number-sign"></i>
+                                                <kbd class="key-number-sign"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1123,7 +1123,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-at"></i>
+                                                <kbd class="key-at"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1135,7 +1135,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-ampersand"></i>
+                                                <kbd class="key-ampersand"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1147,7 +1147,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-underscore"></i>
+                                                <kbd class="key-underscore"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1159,7 +1159,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-paren-left"></i>
+                                                <kbd class="key-paren-left"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1171,7 +1171,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-paren-right"></i>
+                                                <kbd class="key-paren-right"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1183,7 +1183,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-comma"></i>
+                                                <kbd class="key-comma"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1195,7 +1195,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-period"></i>
+                                                <kbd class="key-period"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1207,7 +1207,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-semicolon"></i>
+                                                <kbd class="key-semicolon"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1219,7 +1219,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-colon"></i>
+                                                <kbd class="key-colon"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1231,7 +1231,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-question"></i>
+                                                <kbd class="key-question"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1243,7 +1243,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-exclamation"></i>
+                                                <kbd class="key-exclamation"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1255,7 +1255,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-backslash"></i>
+                                                <kbd class="key-backslash"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1267,7 +1267,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-bar"></i>
+                                                <kbd class="key-bar"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1279,7 +1279,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-brace-left"></i>
+                                                <kbd class="key-brace-left"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1291,7 +1291,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-brace-right"></i>
+                                                <kbd class="key-brace-right"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1303,7 +1303,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-less"></i>
+                                                <kbd class="key-less"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1315,7 +1315,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-greater"></i>
+                                                <kbd class="key-greater"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1327,7 +1327,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-bracket-left"></i>
+                                                <kbd class="key-bracket-left"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1339,7 +1339,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-bracket-right"></i>
+                                                <kbd class="key-bracket-right"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1351,7 +1351,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-grave"></i>
+                                                <kbd class="key-grave"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1363,7 +1363,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-circumflex"></i>
+                                                <kbd class="key-circumflex"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1375,7 +1375,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-tilde"></i>
+                                                <kbd class="key-tilde"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1393,7 +1393,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f1"></i>
+                                                <kbd class="key-f1"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1405,7 +1405,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f2"></i>
+                                                <kbd class="key-f2"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1417,7 +1417,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f3"></i>
+                                                <kbd class="key-f3"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1429,7 +1429,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f4"></i>
+                                                <kbd class="key-f4"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1441,7 +1441,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f5"></i>
+                                                <kbd class="key-f5"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1453,7 +1453,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f6"></i>
+                                                <kbd class="key-f6"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1465,7 +1465,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f7"></i>
+                                                <kbd class="key-f7"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1477,7 +1477,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f8"></i>
+                                                <kbd class="key-f8"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1489,7 +1489,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f9"></i>
+                                                <kbd class="key-f9"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1501,7 +1501,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f10"></i>
+                                                <kbd class="key-f10"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1513,7 +1513,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f11"></i>
+                                                <kbd class="key-f11"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
@@ -1525,7 +1525,7 @@
                                     <div class="card text-center">
                                         <div class="card-body">
                                             <div class="fs-2 mb-2">
-                                                <i class="key-f12"></i>
+                                                <kbd class="key-f12"></kbd>
                                             </div>
                                         </div>
                                         <div class="card-footer">
