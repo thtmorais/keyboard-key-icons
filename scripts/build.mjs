@@ -265,7 +265,32 @@ function renderSymbolGroup(
 }
 
 function makeSvg(w, body) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${H}" fill="none">${keycapFrame(w)}${body}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${H}" fill="none">${keycapFrame(w)}${body}</svg>`;
+    return formatSvg(svg);
+}
+
+function formatSvg(svg) {
+    const lines = [];
+    let depth = 0;
+    const tags = svg.match(/<[^>]+>/g) || [];
+
+    for (const tag of tags) {
+        if (/^<\//.test(tag)) {
+            depth = Math.max(0, depth - 1);
+        }
+
+        lines.push(`${'    '.repeat(depth)}${tag}`);
+
+        if (
+            /^<[^!/]/.test(tag)
+            && !tag.endsWith('/>')
+            && !/^<\//.test(tag)
+        ) {
+            depth++;
+        }
+    }
+
+    return `${lines.join('\n')}\n`;
 }
 
 // Command keys matching 212-Keyboard labels, proportions, and lower-center placement.

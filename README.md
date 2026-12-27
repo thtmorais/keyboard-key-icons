@@ -5,9 +5,26 @@
     No external font files required &mdash; 100% original vector SVGs under the MIT License.
   </p>
   <p>
+    <a href="https://www.npmjs.com/package/keyboard-key-icons"><img src="https://img.shields.io/npm/v/keyboard-key-icons?label=npm&logo=npm&color=cb3837" alt="npm version" /></a>
+    <a href="https://www.npmjs.com/package/keyboard-key-icons"><img src="https://img.shields.io/npm/dm/keyboard-key-icons?label=downloads&logo=npm&color=cb3837" alt="npm downloads" /></a>
+    <a href="https://github.com/thtmorais/keyboard-key-icons/releases"><img src="https://img.shields.io/github/v/release/thtmorais/keyboard-key-icons?logo=github&sort=semver" alt="latest release" /></a>
+    <a href="LICENSE.md"><img src="https://img.shields.io/github/license/thtmorais/keyboard-key-icons" alt="MIT license" /></a>
+    <a href="https://github.com/thtmorais/keyboard-key-icons/actions/workflows/deploy.yml"><img src="https://github.com/thtmorais/keyboard-key-icons/actions/workflows/deploy.yml/badge.svg" alt="GitHub Pages deployment" /></a>
+  </p>
+  <p>
     <a href="https://thtmorais.github.io/keyboard-key-icons/"><strong>Live Demo &amp; Documentation &rarr;</strong></a>
   </p>
 </div>
+
+## Features
+
+- 105 original SVG keyboard key icons
+- Pure CSS with `mask-image`; no external font files
+- Compatible with `<kbd>`, `<i>`, and `<span>`
+- Relative and literal sizing utilities
+- Support for dynamic CSS colors through `currentColor`
+- MIT licensed
+- Zero JavaScript and zero runtime dependencies
 
 ## Getting Started
 
@@ -21,9 +38,24 @@ npm install keyboard-key-icons
 
 Include either `src/css/keyboard-key-icons.min.css` (recommended for production) or `src/css/keyboard-key-icons.css`. No font files need to be copied or served.
 
+When using a package-aware bundler, import the stylesheet from your application entry point:
+
+```js
+import 'keyboard-key-icons/src/css/keyboard-key-icons.min.css';
+```
+
+You can also load the stylesheet directly from a CDN:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/keyboard-key-icons/src/css/keyboard-key-icons.min.css"
+/>
+```
+
 ### Standalone SVGs
 
-All 105 original SVG icons are also available directly in `src/svg/` (e.g. `src/svg/key-a.svg`) using `currentColor`, so you can inline or import them anywhere without CSS.
+All 105 original SVG icons are also available directly in `src/svg/` (for example, `src/svg/key-a.svg`). Using the SVGs as external image files works anywhere that images are supported. Inline the SVG markup when you need to apply `currentColor` directly.
 
 ## Basic Usage
 
@@ -641,6 +673,14 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
     <td></td>
   </tr>
 </table>
+
+## Changelog
+
+Release history and notable changes are documented in [CHANGELOG.md](CHANGELOG.md).
+
+## Contributing
+
+Contributions are welcome. Before submitting a change, read [CONTRIBUTING.md](CONTRIBUTING.md) and register the change in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

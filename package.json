@@ -1,6 +1,6 @@
 {
     "name": "keyboard-key-icons",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "A simple, lightweight CSS & SVG icon library for displaying keyboard keys.",
     "main": "src/css/keyboard-key-icons.min.css",
     "style": "src/css/keyboard-key-icons.min.css",

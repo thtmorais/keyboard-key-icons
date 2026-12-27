@@ -1,1 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 36" fill="none"><path d="M32.04 3.36L33.8 1.5A5.5 5.5 0 0 1 37 6.5V29.5A5.5 5.5 0 0 1 31.5 35H6.5A5.5 5.5 0 0 1 2.61 33.39L5.36 29.04A2.6 2.6 0 0 0 7.2 29.8H30.2A2.6 2.6 0 0 0 32.8 27.2V5.2A2.6 2.6 0 0 0 32.04 3.36Z" fill="currentColor"/><rect x="1" y="1" width="36" height="34" rx="5.5" stroke="currentColor" stroke-width="1.4"/><rect x="4.6" y="2.6" width="28.2" height="27.2" rx="2.6" stroke="currentColor" stroke-width="1.15"/><g transform="translate(12.32,13) scale(0.39)" stroke="currentColor" stroke-width="2.14" stroke-linecap="round" stroke-linejoin="round"><path d="M1 14V0.5H4.8C6.8 0.5 7.9 1.9 7.9 4.1C7.9 6.3 6.8 7.7 4.8 7.7H1"/><g transform="translate(9.3,0)"><path d="M1.1 14V4.8M1.1 8C1.6 5.7 2.8 4.5 4.2 4.5C4.5 4.5 4.7 4.6 4.9 4.7"/></g><g transform="translate(15.4,0)"><circle cx="1.5" cy="1.3" r="1.33" fill="currentColor" stroke="none"/><path d="M1.5 4.8V14"/></g><g transform="translate(19.5,0)"><path d="M1 14V4.8M1 7.6C1.6 5.5 2.7 4.5 4.1 4.5C5.6 4.5 6.3 5.6 6.3 7.8V14"/></g><g transform="translate(27.6,0)"><path d="M2.1 1.4V11.8C2.1 13.3 2.7 14 3.9 14C4.2 14 4.5 13.9 4.7 13.8M0.5 4.8H4.4"/></g></g><g transform="translate(9.68,20.7) scale(0.39)" stroke="currentColor" stroke-width="2.14" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.8C6.9 1.3 5.7 0.5 4.1 0.5C2 0.5 0.8 1.9 0.8 3.8C0.8 5.8 2 6.5 4.2 7.0C6.5 7.5 7.8 8.4 7.8 10.6C7.8 12.7 6.3 14 4.1 14C2.4 14 1.1 13.1 0.5 11.5"/><g transform="translate(9.3,0)"><path d="M6 6.4C5.4 5.2 4.5 4.5 3.4 4.5C1.6 4.5 0.5 6.4 0.5 9.25C0.5 12.1 1.6 14 3.4 14C4.6 14 5.4 13.3 6 12.1"/></g><g transform="translate(16.8,0)"><path d="M1.1 14V4.8M1.1 8C1.6 5.7 2.8 4.5 4.2 4.5C4.5 4.5 4.7 4.6 4.9 4.7"/></g><g transform="translate(22.9,0)"><path d="M0.6 9.1H6.4C6.4 6.3 5.2 4.5 3.5 4.5C1.6 4.5 0.5 6.4 0.5 9.25C0.5 12.1 1.7 14 3.7 14C4.8 14 5.7 13.5 6.2 12.5"/></g><g transform="translate(30.9,0)"><path d="M0.6 9.1H6.4C6.4 6.3 5.2 4.5 3.5 4.5C1.6 4.5 0.5 6.4 0.5 9.25C0.5 12.1 1.7 14 3.7 14C4.8 14 5.7 13.5 6.2 12.5"/></g><g transform="translate(38.9,0)"><path d="M1 14V4.8M1 7.6C1.6 5.5 2.7 4.5 4.1 4.5C5.6 4.5 6.3 5.6 6.3 7.8V14"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 36" fill="none">
+    <path d="M32.04 3.36L33.8 1.5A5.5 5.5 0 0 1 37 6.5V29.5A5.5 5.5 0 0 1 31.5 35H6.5A5.5 5.5 0 0 1 2.61 33.39L5.36 29.04A2.6 2.6 0 0 0 7.2 29.8H30.2A2.6 2.6 0 0 0 32.8 27.2V5.2A2.6 2.6 0 0 0 32.04 3.36Z" fill="currentColor"/>
+    <rect x="1" y="1" width="36" height="34" rx="5.5" stroke="currentColor" stroke-width="1.4"/>
+    <rect x="4.6" y="2.6" width="28.2" height="27.2" rx="2.6" stroke="currentColor" stroke-width="1.15"/>
+    <g transform="translate(12.32,13) scale(0.39)" stroke="currentColor" stroke-width="2.14" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 14V0.5H4.8C6.8 0.5 7.9 1.9 7.9 4.1C7.9 6.3 6.8 7.7 4.8 7.7H1"/>
+        <g transform="translate(9.3,0)">
+            <path d="M1.1 14V4.8M1.1 8C1.6 5.7 2.8 4.5 4.2 4.5C4.5 4.5 4.7 4.6 4.9 4.7"/>
+        </g>
+        <g transform="translate(15.4,0)">
+            <circle cx="1.5" cy="1.3" r="1.33" fill="currentColor" stroke="none"/>
+            <path d="M1.5 4.8V14"/>
+        </g>
+        <g transform="translate(19.5,0)">
+            <path d="M1 14V4.8M1 7.6C1.6 5.5 2.7 4.5 4.1 4.5C5.6 4.5 6.3 5.6 6.3 7.8V14"/>
+        </g>
+        <g transform="translate(27.6,0)">
+            <path d="M2.1 1.4V11.8C2.1 13.3 2.7 14 3.9 14C4.2 14 4.5 13.9 4.7 13.8M0.5 4.8H4.4"/>
+        </g>
+    </g>
+    <g transform="translate(9.68,20.7) scale(0.39)" stroke="currentColor" stroke-width="2.14" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7.5 2.8C6.9 1.3 5.7 0.5 4.1 0.5C2 0.5 0.8 1.9 0.8 3.8C0.8 5.8 2 6.5 4.2 7.0C6.5 7.5 7.8 8.4 7.8 10.6C7.8 12.7 6.3 14 4.1 14C2.4 14 1.1 13.1 0.5 11.5"/>
+        <g transform="translate(9.3,0)">
+            <path d="M6 6.4C5.4 5.2 4.5 4.5 3.4 4.5C1.6 4.5 0.5 6.4 0.5 9.25C0.5 12.1 1.6 14 3.4 14C4.6 14 5.4 13.3 6 12.1"/>
+        </g>
+        <g transform="translate(16.8,0)">
+            <path d="M1.1 14V4.8M1.1 8C1.6 5.7 2.8 4.5 4.2 4.5C4.5 4.5 4.7 4.6 4.9 4.7"/>
+        </g>
+        <g transform="translate(22.9,0)">
+            <path d="M0.6 9.1H6.4C6.4 6.3 5.2 4.5 3.5 4.5C1.6 4.5 0.5 6.4 0.5 9.25C0.5 12.1 1.7 14 3.7 14C4.8 14 5.7 13.5 6.2 12.5"/>
+        </g>
+        <g transform="translate(30.9,0)">
+            <path d="M0.6 9.1H6.4C6.4 6.3 5.2 4.5 3.5 4.5C1.6 4.5 0.5 6.4 0.5 9.25C0.5 12.1 1.7 14 3.7 14C4.8 14 5.7 13.5 6.2 12.5"/>
+        </g>
+        <g transform="translate(38.9,0)">
+            <path d="M1 14V4.8M1 7.6C1.6 5.5 2.7 4.5 4.1 4.5C5.6 4.5 6.3 5.6 6.3 7.8V14"/>
+        </g>
+    </g>
+</svg>
