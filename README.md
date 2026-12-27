@@ -19,7 +19,7 @@
 
 ## Features
 
-- 105 original SVG keyboard key icons
+- 106 original SVG keyboard key icons
 - Full bundle and modular per-category stylesheets (alphabetic, numbers, commands, special, functions)
 - Pure CSS with `mask-image`; no external font files
 - Compatible with `<kbd>`, `<i>`, and `<span>`
@@ -61,8 +61,8 @@ Each category stylesheet is self-contained (includes the base rules, `<kbd>` res
 
 | Category | Icons | Stylesheet | Package export |
 | :--- | :---: | :--- | :--- |
-| All icons | 105 | `src/css/keyboard-key-icons.min.css` | `keyboard-key-icons` |
-| Alphabetic (A–Z) | 26 | `src/css/keyboard-key-icons-alphabetic.min.css` | `keyboard-key-icons/alphabetic` |
+| All icons | 106 | `src/css/keyboard-key-icons.min.css` | `keyboard-key-icons` |
+| Alphabetic (A–Z, Ç) | 27 | `src/css/keyboard-key-icons-alphabetic.min.css` | `keyboard-key-icons/alphabetic` |
 | Numbers (0–9) | 10 | `src/css/keyboard-key-icons-numbers.min.css` | `keyboard-key-icons/numbers` |
 | Commands | 25 | `src/css/keyboard-key-icons-commands.min.css` | `keyboard-key-icons/commands` |
 | Special | 32 | `src/css/keyboard-key-icons-special.min.css` | `keyboard-key-icons/special` |
@@ -92,7 +92,7 @@ Example from a CDN:
 
 ### Standalone SVGs
 
-All 105 original SVG icons are also available directly in `src/svg/` (for example, `src/svg/key-a.svg`). Using the SVGs as external image files works anywhere that images are supported. Inline the SVG markup when you need to apply `currentColor` directly.
+All 106 original SVG icons are also available directly in `src/svg/` (for example, `src/svg/key-a.svg`). Using the SVGs as external image files works anywhere that images are supported. Inline the SVG markup when you need to apply `currentColor` directly.
 
 ## Basic Usage
 
@@ -210,7 +210,7 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
 
 ## Available Icons
 
-### Alphabetic Keys (A-Z)
+### Alphabetic Keys (A-Z, Ç)
 
 <table>
   <tr>
@@ -328,7 +328,10 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
       <img src="src/svg/key-z.svg" alt=".key-z" height="44" /><br />
       <code>.key-z</code>
     </td>
-    <td></td>
+    <td align="center">
+      <img src="src/svg/key-c-cedilla.svg" alt=".key-c-cedilla" height="44" /><br />
+      <code>.key-c-cedilla</code>
+    </td>
     <td></td>
     <td></td>
     <td></td>

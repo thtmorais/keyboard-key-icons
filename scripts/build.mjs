@@ -19,6 +19,7 @@ const GLYPHS = {
     A: { w: 9.2, d: 'M0.6 14L4.6 0.5L8.6 14M2.1 9.6H7.1' },
     B: { w: 8.8, d: 'M1 14V0.5H5.2C6.9 0.5 8 1.6 8 3.5C8 5.4 6.8 6.7 5.1 6.7H1M5.2 6.7C7.2 6.7 8.4 8.0 8.4 10.2C8.4 12.6 7.1 14 5.2 14H1' },
     C: { w: 8.8, d: 'M8.3 3.2C7.4 1.4 6.1 0.5 4.5 0.5C2 0.5 0.6 3.1 0.6 7.25C0.6 11.4 2 14 4.5 14C6.2 14 7.5 13 8.3 11.2' },
+    Ç: { w: 8.8, d: 'M8.3 3.2C7.4 1.4 6.1 0.5 4.5 0.5C2 0.5 0.6 3.1 0.6 7.25C0.6 11.4 2 14 4.5 14C6.2 14 7.5 13 8.3 11.2M4.6 14L4.0 15.8C4.9 15.5 6.1 15.9 6.1 17.0C6.1 18.0 5.0 18.5 3.4 18.2' },
     D: { w: 9.0, d: 'M1 14V0.5H4.1C6.9 0.5 8.5 2.9 8.5 7.25C8.5 11.6 6.9 14 4.1 14H1Z' },
     E: { w: 7.8, d: 'M7.3 0.5H1V14H7.3M1 6.9H6.2' },
     F: { w: 7.4, d: 'M7 0.5H1V14M1 7H5.9' },
@@ -411,7 +412,7 @@ const COMMAND_BUILDERS = {
 function buildAllIcons() {
     const groups = [];
 
-    // 1. Alphabetic Keys (A-Z)
+    // 1. Alphabetic Keys (A-Z, Ç)
     const alpha = [];
     for (let code = 65; code <= 90; code++) {
         const ch = String.fromCharCode(code);
@@ -423,7 +424,12 @@ function buildAllIcons() {
             svg: makeSvg(w, renderTextGroup(ch, { w, targetH: 11.2, sw: 1.5, baselineY: 25.6, maxW: 19 })),
         });
     }
-    groups.push({ slug: 'alphabetic', title: 'Alphabetic Keys (A-Z)', items: alpha });
+    alpha.push({
+        name: 'c-cedilla',
+        w: 34,
+        svg: makeSvg(34, renderTextGroup('Ç', { w: 34, targetH: 10.6, sw: 1.5, baselineY: 23.6, maxW: 19 })),
+    });
+    groups.push({ slug: 'alphabetic', title: 'Alphabetic Keys (A-Z, Ç)', items: alpha });
 
     // 2. Number Keys (0-9)
     const nums = [];
@@ -643,7 +649,7 @@ const groups = buildAllIcons();
 let totalCount = 0;
 for (const group of groups) {
     for (const item of group.items) {
-        writeFileSync(resolve(SVG_DIR, `key-${item.name}.svg`), `${item.svg}\n`, 'utf8');
+        writeFileSync(resolve(SVG_DIR, `key-${item.name}.svg`), item.svg, 'utf8');
         totalCount++;
     }
 }

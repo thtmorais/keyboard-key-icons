@@ -112,7 +112,7 @@ kbd[class*=" key-"] {
     font-size: 12em;
 }
 
-/* Alphabetic Keys (A-Z) */
+/* Alphabetic Keys (A-Z, Ç) */
 
 .key-a {
     --key-ratio: 0.94;
@@ -242,4 +242,9 @@ kbd[class*=" key-"] {
 .key-z {
     --key-ratio: 0.94;
     --key-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 36' fill='none'%3E%3Cpath d='M28.04 3.36L29.8 1.5A5.5 5.5 0 0 1 33 6.5V29.5A5.5 5.5 0 0 1 27.5 35H6.5A5.5 5.5 0 0 1 2.61 33.39L5.36 29.04A2.6 2.6 0 0 0 7.2 29.8H26.2A2.6 2.6 0 0 0 28.8 27.2V5.2A2.6 2.6 0 0 0 28.04 3.36Z' fill='%23000'/%3E%3Crect x='1' y='1' width='32' height='34' rx='5.5' stroke='%23000' stroke-width='1.4'/%3E%3Crect x='4.6' y='2.6' width='24.2' height='27.2' rx='2.6' stroke='%23000' stroke-width='1.15'/%3E%3Cg transform='translate(13.42,14.4) scale(0.8)' stroke='%23000' stroke-width='1.88' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0.8 0.5H7.6L0.7 14H7.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.key-c-cedilla {
+    --key-ratio: 0.94;
+    --key-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 36' fill='none'%3E%3Cpath d='M28.04 3.36L29.8 1.5A5.5 5.5 0 0 1 33 6.5V29.5A5.5 5.5 0 0 1 27.5 35H6.5A5.5 5.5 0 0 1 2.61 33.39L5.36 29.04A2.6 2.6 0 0 0 7.2 29.8H26.2A2.6 2.6 0 0 0 28.8 27.2V5.2A2.6 2.6 0 0 0 28.04 3.36Z' fill='%23000'/%3E%3Crect x='1' y='1' width='32' height='34' rx='5.5' stroke='%23000' stroke-width='1.4'/%3E%3Crect x='4.6' y='2.6' width='24.2' height='27.2' rx='2.6' stroke='%23000' stroke-width='1.15'/%3E%3Cg transform='translate(13.37,13) scale(0.76)' stroke='%23000' stroke-width='1.98' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.3 3.2C7.4 1.4 6.1 0.5 4.5 0.5C2 0.5 0.6 3.1 0.6 7.25C0.6 11.4 2 14 4.5 14C6.2 14 7.5 13 8.3 11.2M4.6 14L4.0 15.8C4.9 15.5 6.1 15.9 6.1 17.0C6.1 18.0 5.0 18.5 3.4 18.2'/%3E%3C/g%3E%3C/svg%3E");
 }
