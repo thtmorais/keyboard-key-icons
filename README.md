@@ -229,20 +229,7 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
 <kbd class="key-c key-3x text-primary"></kbd>
 ```
 
-<table width="100%">
-  <tr>
-    <th align="center" width="33.33%"><code>.text-danger</code></th>
-    <th align="center" width="33.33%"><code>.text-warning</code></th>
-    <th align="center" width="33.33%"><code>.text-primary</code></th>
-  </tr>
-  <tr>
-    <td align="center" width="33.33%"><img src="src/svg/key-c.svg" alt=".key-c .key-3x .text-danger" height="35" /></td>
-    <td align="center" width="33.33%"><img src="src/svg/key-c.svg" alt=".key-c .key-3x .text-warning" height="35" /></td>
-    <td align="center" width="33.33%"><img src="src/svg/key-c.svg" alt=".key-c .key-3x .text-primary" height="35" /></td>
-  </tr>
-</table>
-
-> **Note:** Dynamic CSS `color` / Bootstrap `text-*` tinting works automatically in HTML via `currentColor` and `mask-image`. GitHub Markdown strips inline CSS colors, so see the colored previews live on the [GitHub Pages demo](https://thtmorais.github.io/keyboard-key-icons/).
+> **Note:** Any Bootstrap `text-*` class or CSS `color` property tints the icons dynamically via `currentColor` and `mask-image`. You can test coloring live on the [GitHub Pages demo](https://thtmorais.github.io/keyboard-key-icons/).
 
 ## Available Icons
 

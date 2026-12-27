@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Key Icons — Live Demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+    <link id="kki-stylesheet" rel="stylesheet" href="css/keyboard-key-icons.min.css">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-alt: #f1f5f9;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --preview-color: currentColor;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-alt: #0f172a;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #334155;
+        }
+
+        /* Offline fallbacks if Bootstrap CDN cannot be loaded */
+        .text-danger { color: #dc3545 !important; }
+        .text-warning { color: #ffc107 !important; }
+        .text-primary { color: #0d6efd !important; }
+        .text-success { color: #198754 !important; }
+        .text-secondary { color: #6c757d !important; }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 32px 20px 64px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 12px;
+            z-index: 10;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        label.ctrl-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        select, input[type="search"], .btn-toggle {
+            background: var(--surface-alt);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 0.9rem;
+        }
+
+        input[type="color"] {
+            width: 38px;
+            height: 34px;
+            padding: 2px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--surface-alt);
+            cursor: pointer;
+        }
+
+        .btn-toggle {
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-toggle:hover {
+            border-color: var(--muted);
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            margin: 0 0 16px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            margin: 20px 0 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+        }
+
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+            gap: 12px;
+        }
+
+        .tile {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: border-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .icon-card {
+            cursor: pointer;
+        }
+
+        .icon-card:hover {
+            border-color: #0d6efd;
+            transform: translateY(-1px);
+        }
+
+        .tile-body {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px 10px;
+            min-height: 76px;
+            color: var(--preview-color);
+        }
+
+        .tile-footer {
+            background: var(--surface-alt);
+            border-top: 1px solid var(--border);
+            padding: 6px 8px;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--muted);
+            word-break: break-word;
+        }
+
+        .tile-footer code {
+            color: inherit;
+        }
+
+        .shortcut-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--preview-color);
+        }
+
+        .shortcut-item .desc {
+            color: var(--muted);
+            margin-left: 8px;
+        }
+
+        .bundle-note {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            z-index: 100;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <header class="panel text-center">
+            <h1>Keyboard Key Icons</h1>
+            <p class="subtitle">Interactive demo — 106 original SVG icons across full &amp; modular CSS bundles</p>
+        </header>
+
+        <section class="panel toolbar" aria-label="Controls">
+            <div class="toolbar-group">
+                <label class="ctrl-label" for="bundle-select">Bundle:</label>
+                <select id="bundle-select">
+                    <option value="css/keyboard-key-icons.min.css" selected>All icons (106) — keyboard-key-icons.min.css</option>
+                    <option value="css/keyboard-key-icons-alphabetic.min.css">Alphabetic (27) — keyboard-key-icons-alphabetic.min.css</option>
+                    <option value="css/keyboard-key-icons-numbers.min.css">Numbers (10) — keyboard-key-icons-numbers.min.css</option>
+                    <option value="css/keyboard-key-icons-commands.min.css">Commands (25) — keyboard-key-icons-commands.min.css</option>
+                    <option value="css/keyboard-key-icons-special.min.css">Special (32) — keyboard-key-icons-special.min.css</option>
+                    <option value="css/keyboard-key-icons-functions.min.css">Functions (12) — keyboard-key-icons-functions.min.css</option>
+                </select>
+            </div>
+
+            <div class="toolbar-group">
+                <input id="search-input" type="search" placeholder="Filter icons (e.g. ctrl, f5, cedilla)..." aria-label="Filter icons">
+                <label class="ctrl-label" for="color-picker">Color:</label>
+                <input id="color-picker" type="color" value="#0f172a" title="Pick icon color">
+                <button id="color-reset" type="button" class="btn-toggle">Reset</button>
+                <button id="theme-toggle" type="button" class="btn-toggle">Dark Mode</button>
+            </div>
+
+            <div class="bundle-note w-100" id="active-bundle-info">
+                Active stylesheet: <code>css/keyboard-key-icons.min.css</code>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Tag Compatibility &amp; Inline Shortcuts</h2>
+            <h3>Same icon with <code>&lt;kbd&gt;</code>, <code>&lt;i&gt;</code>, and <code>&lt;span&gt;</code></h3>
+            <div class="demo-grid">
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-a"></kbd></div>
+                    <div class="tile-footer"><code>&lt;kbd class="key-a"&gt;</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><i class="key-a"></i></div>
+                    <div class="tile-footer"><code>&lt;i class="key-a"&gt;</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><span class="key-a"></span></div>
+                    <div class="tile-footer"><code>&lt;span class="key-a"&gt;</code></div>
+                </div>
+            </div>
+
+            <h3>Inline Shortcut Examples</h3>
+            <div class="shortcut-list">
+                <div class="shortcut-item">
+                    <kbd class="key-ctrl key-2x"></kbd> + <kbd class="key-c key-2x"></kbd>
+                    <span class="desc">Copy</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd class="key-ctrl key-2x"></kbd> + <kbd class="key-shift key-2x"></kbd> + <kbd class="key-c-cedilla key-2x"></kbd>
+                    <span class="desc">Cedilla test shortcut</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd class="key-alt key-2x"></kbd> + <kbd class="key-f4 key-2x"></kbd>
+                    <span class="desc">Close window</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd class="key-command key-2x"></kbd> + <kbd class="key-space key-2x"></kbd>
+                    <span class="desc">Spotlight / Launcher</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Sizing</h2>
+
+            <h3>Relative Size Guide</h3>
+            <div class="size-grid">
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-xxs"></kbd></div>
+                    <div class="tile-footer"><code>.key-xxs</code> (2em)</div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-xs"></kbd></div>
+                    <div class="tile-footer"><code>.key-xs</code> (2.5em)</div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-sm"></kbd></div>
+                    <div class="tile-footer"><code>.key-sm</code> (3em)</div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-lg"></kbd></div>
+                    <div class="tile-footer"><code>.key-lg</code> (4em)</div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-xl"></kbd></div>
+                    <div class="tile-footer"><code>.key-xl</code> (4.5em)</div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-xxl"></kbd></div>
+                    <div class="tile-footer"><code>.key-xxl</code> (5em)</div>
+                </div>
+            </div>
+
+            <h3>Literal Size Guide</h3>
+            <div class="size-grid">
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-1x"></kbd></div>
+                    <div class="tile-footer"><code>.key-1x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-2x"></kbd></div>
+                    <div class="tile-footer"><code>.key-2x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-3x"></kbd></div>
+                    <div class="tile-footer"><code>.key-3x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-4x"></kbd></div>
+                    <div class="tile-footer"><code>.key-4x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-5x"></kbd></div>
+                    <div class="tile-footer"><code>.key-5x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-6x"></kbd></div>
+                    <div class="tile-footer"><code>.key-6x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-7x"></kbd></div>
+                    <div class="tile-footer"><code>.key-7x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-8x"></kbd></div>
+                    <div class="tile-footer"><code>.key-8x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-9x"></kbd></div>
+                    <div class="tile-footer"><code>.key-9x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-10x"></kbd></div>
+                    <div class="tile-footer"><code>.key-10x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-11x"></kbd></div>
+                    <div class="tile-footer"><code>.key-11x</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-b key-12x"></kbd></div>
+                    <div class="tile-footer"><code>.key-12x</code></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Coloring</h2>
+            <div class="demo-grid">
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-c key-3x text-danger"></kbd></div>
+                    <div class="tile-footer"><code>.text-danger</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-c key-3x text-warning"></kbd></div>
+                    <div class="tile-footer"><code>.text-warning</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-c key-3x text-primary"></kbd></div>
+                    <div class="tile-footer"><code>.text-primary</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-c key-3x text-success"></kbd></div>
+                    <div class="tile-footer"><code>.text-success</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-c key-3x text-secondary"></kbd></div>
+                    <div class="tile-footer"><code>.text-secondary</code></div>
+                </div>
+                <div class="tile">
+                    <div class="tile-body"><kbd class="key-c key-3x" style="color: #7c3aed;"></kbd></div>
+                    <div class="tile-footer"><code>color: #7c3aed</code></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" id="all-icons">
+            <h2>Available Icons (106) <span class="subtitle" style="font-size:0.85rem;font-weight:400;">— click any card to copy HTML</span></h2>
+
+            <div class="icon-section" data-section="alphabetic">
+                <h3>Alphabetic Keys (A–Z, Ç) — 27</h3>
+                <div class="icon-grid">
+                    <div class="tile icon-card" data-key="key-a"><div class="tile-body"><kbd class="key-a"></kbd></div><div class="tile-footer"><code>.key-a</code></div></div>
+                    <div class="tile icon-card" data-key="key-b"><div class="tile-body"><kbd class="key-b"></kbd></div><div class="tile-footer"><code>.key-b</code></div></div>
+                    <div class="tile icon-card" data-key="key-c"><div class="tile-body"><kbd class="key-c"></kbd></div><div class="tile-footer"><code>.key-c</code></div></div>
+                    <div class="tile icon-card" data-key="key-d"><div class="tile-body"><kbd class="key-d"></kbd></div><div class="tile-footer"><code>.key-d</code></div></div>
+                    <div class="tile icon-card" data-key="key-e"><div class="tile-body"><kbd class="key-e"></kbd></div><div class="tile-footer"><code>.key-e</code></div></div>
+                    <div class="tile icon-card" data-key="key-f"><div class="tile-body"><kbd class="key-f"></kbd></div><div class="tile-footer"><code>.key-f</code></div></div>
+                    <div class="tile icon-card" data-key="key-g"><div class="tile-body"><kbd class="key-g"></kbd></div><div class="tile-footer"><code>.key-g</code></div></div>
+                    <div class="tile icon-card" data-key="key-h"><div class="tile-body"><kbd class="key-h"></kbd></div><div class="tile-footer"><code>.key-h</code></div></div>
+                    <div class="tile icon-card" data-key="key-i"><div class="tile-body"><kbd class="key-i"></kbd></div><div class="tile-footer"><code>.key-i</code></div></div>
+                    <div class="tile icon-card" data-key="key-j"><div class="tile-body"><kbd class="key-j"></kbd></div><div class="tile-footer"><code>.key-j</code></div></div>
+                    <div class="tile icon-card" data-key="key-k"><div class="tile-body"><kbd class="key-k"></kbd></div><div class="tile-footer"><code>.key-k</code></div></div>
+                    <div class="tile icon-card" data-key="key-l"><div class="tile-body"><kbd class="key-l"></kbd></div><div class="tile-footer"><code>.key-l</code></div></div>
+                    <div class="tile icon-card" data-key="key-m"><div class="tile-body"><kbd class="key-m"></kbd></div><div class="tile-footer"><code>.key-m</code></div></div>
+                    <div class="tile icon-card" data-key="key-n"><div class="tile-body"><kbd class="key-n"></kbd></div><div class="tile-footer"><code>.key-n</code></div></div>
+                    <div class="tile icon-card" data-key="key-o"><div class="tile-body"><kbd class="key-o"></kbd></div><div class="tile-footer"><code>.key-o</code></div></div>
+                    <div class="tile icon-card" data-key="key-p"><div class="tile-body"><kbd class="key-p"></kbd></div><div class="tile-footer"><code>.key-p</code></div></div>
+                    <div class="tile icon-card" data-key="key-q"><div class="tile-body"><kbd class="key-q"></kbd></div><div class="tile-footer"><code>.key-q</code></div></div>
+                    <div class="tile icon-card" data-key="key-r"><div class="tile-body"><kbd class="key-r"></kbd></div><div class="tile-footer"><code>.key-r</code></div></div>
+                    <div class="tile icon-card" data-key="key-s"><div class="tile-body"><kbd class="key-s"></kbd></div><div class="tile-footer"><code>.key-s</code></div></div>
+                    <div class="tile icon-card" data-key="key-t"><div class="tile-body"><kbd class="key-t"></kbd></div><div class="tile-footer"><code>.key-t</code></div></div>
+                    <div class="tile icon-card" data-key="key-u"><div class="tile-body"><kbd class="key-u"></kbd></div><div class="tile-footer"><code>.key-u</code></div></div>
+                    <div class="tile icon-card" data-key="key-v"><div class="tile-body"><kbd class="key-v"></kbd></div><div class="tile-footer"><code>.key-v</code></div></div>
+                    <div class="tile icon-card" data-key="key-w"><div class="tile-body"><kbd class="key-w"></kbd></div><div class="tile-footer"><code>.key-w</code></div></div>
+                    <div class="tile icon-card" data-key="key-x"><div class="tile-body"><kbd class="key-x"></kbd></div><div class="tile-footer"><code>.key-x</code></div></div>
+                    <div class="tile icon-card" data-key="key-y"><div class="tile-body"><kbd class="key-y"></kbd></div><div class="tile-footer"><code>.key-y</code></div></div>
+                    <div class="tile icon-card" data-key="key-z"><div class="tile-body"><kbd class="key-z"></kbd></div><div class="tile-footer"><code>.key-z</code></div></div>
+                    <div class="tile icon-card" data-key="key-c-cedilla"><div class="tile-body"><kbd class="key-c-cedilla"></kbd></div><div class="tile-footer"><code>.key-c-cedilla</code></div></div>
+                </div>
+            </div>
+
+            <div class="icon-section" data-section="numbers">
+                <h3>Number Keys (0–9) — 10</h3>
+                <div class="icon-grid">
+                    <div class="tile icon-card" data-key="key-0"><div class="tile-body"><kbd class="key-0"></kbd></div><div class="tile-footer"><code>.key-0</code></div></div>
+                    <div class="tile icon-card" data-key="key-1"><div class="tile-body"><kbd class="key-1"></kbd></div><div class="tile-footer"><code>.key-1</code></div></div>
+                    <div class="tile icon-card" data-key="key-2"><div class="tile-body"><kbd class="key-2"></kbd></div><div class="tile-footer"><code>.key-2</code></div></div>
+                    <div class="tile icon-card" data-key="key-3"><div class="tile-body"><kbd class="key-3"></kbd></div><div class="tile-footer"><code>.key-3</code></div></div>
+                    <div class="tile icon-card" data-key="key-4"><div class="tile-body"><kbd class="key-4"></kbd></div><div class="tile-footer"><code>.key-4</code></div></div>
+                    <div class="tile icon-card" data-key="key-5"><div class="tile-body"><kbd class="key-5"></kbd></div><div class="tile-footer"><code>.key-5</code></div></div>
+                    <div class="tile icon-card" data-key="key-6"><div class="tile-body"><kbd class="key-6"></kbd></div><div class="tile-footer"><code>.key-6</code></div></div>
+                    <div class="tile icon-card" data-key="key-7"><div class="tile-body"><kbd class="key-7"></kbd></div><div class="tile-footer"><code>.key-7</code></div></div>
+                    <div class="tile icon-card" data-key="key-8"><div class="tile-body"><kbd class="key-8"></kbd></div><div class="tile-footer"><code>.key-8</code></div></div>
+                    <div class="tile icon-card" data-key="key-9"><div class="tile-body"><kbd class="key-9"></kbd></div><div class="tile-footer"><code>.key-9</code></div></div>
+                </div>
+            </div>
+
+            <div class="icon-section" data-section="commands">
+                <h3>Command Keys — 25</h3>
+                <div class="icon-grid">
+                    <div class="tile icon-card" data-key="key-enter"><div class="tile-body"><kbd class="key-enter"></kbd></div><div class="tile-footer"><code>.key-enter</code></div></div>
+                    <div class="tile icon-card" data-key="key-alt"><div class="tile-body"><kbd class="key-alt"></kbd></div><div class="tile-footer"><code>.key-alt</code></div></div>
+                    <div class="tile icon-card" data-key="key-ctrl"><div class="tile-body"><kbd class="key-ctrl"></kbd></div><div class="tile-footer"><code>.key-ctrl</code></div></div>
+                    <div class="tile icon-card" data-key="key-fn"><div class="tile-body"><kbd class="key-fn"></kbd></div><div class="tile-footer"><code>.key-fn</code></div></div>
+                    <div class="tile icon-card" data-key="key-tab"><div class="tile-body"><kbd class="key-tab"></kbd></div><div class="tile-footer"><code>.key-tab</code></div></div>
+                    <div class="tile icon-card" data-key="key-caps-lock"><div class="tile-body"><kbd class="key-caps-lock"></kbd></div><div class="tile-footer"><code>.key-caps-lock</code></div></div>
+                    <div class="tile icon-card" data-key="key-shift"><div class="tile-body"><kbd class="key-shift"></kbd></div><div class="tile-footer"><code>.key-shift</code></div></div>
+                    <div class="tile icon-card" data-key="key-backspace"><div class="tile-body"><kbd class="key-backspace"></kbd></div><div class="tile-footer"><code>.key-backspace</code></div></div>
+                    <div class="tile icon-card" data-key="key-insert"><div class="tile-body"><kbd class="key-insert"></kbd></div><div class="tile-footer"><code>.key-insert</code></div></div>
+                    <div class="tile icon-card" data-key="key-home"><div class="tile-body"><kbd class="key-home"></kbd></div><div class="tile-footer"><code>.key-home</code></div></div>
+                    <div class="tile icon-card" data-key="key-delete"><div class="tile-body"><kbd class="key-delete"></kbd></div><div class="tile-footer"><code>.key-delete</code></div></div>
+                    <div class="tile icon-card" data-key="key-end"><div class="tile-body"><kbd class="key-end"></kbd></div><div class="tile-footer"><code>.key-end</code></div></div>
+                    <div class="tile icon-card" data-key="key-esc"><div class="tile-body"><kbd class="key-esc"></kbd></div><div class="tile-footer"><code>.key-esc</code></div></div>
+                    <div class="tile icon-card" data-key="key-command"><div class="tile-body"><kbd class="key-command"></kbd></div><div class="tile-footer"><code>.key-command</code></div></div>
+                    <div class="tile icon-card" data-key="key-option"><div class="tile-body"><kbd class="key-option"></kbd></div><div class="tile-footer"><code>.key-option</code></div></div>
+                    <div class="tile icon-card" data-key="key-num-lock"><div class="tile-body"><kbd class="key-num-lock"></kbd></div><div class="tile-footer"><code>.key-num-lock</code></div></div>
+                    <div class="tile icon-card" data-key="key-arrow-up"><div class="tile-body"><kbd class="key-arrow-up"></kbd></div><div class="tile-footer"><code>.key-arrow-up</code></div></div>
+                    <div class="tile icon-card" data-key="key-arrow-down"><div class="tile-body"><kbd class="key-arrow-down"></kbd></div><div class="tile-footer"><code>.key-arrow-down</code></div></div>
+                    <div class="tile icon-card" data-key="key-arrow-left"><div class="tile-body"><kbd class="key-arrow-left"></kbd></div><div class="tile-footer"><code>.key-arrow-left</code></div></div>
+                    <div class="tile icon-card" data-key="key-arrow-right"><div class="tile-body"><kbd class="key-arrow-right"></kbd></div><div class="tile-footer"><code>.key-arrow-right</code></div></div>
+                    <div class="tile icon-card" data-key="key-page-up"><div class="tile-body"><kbd class="key-page-up"></kbd></div><div class="tile-footer"><code>.key-page-up</code></div></div>
+                    <div class="tile icon-card" data-key="key-page-down"><div class="tile-body"><kbd class="key-page-down"></kbd></div><div class="tile-footer"><code>.key-page-down</code></div></div>
+                    <div class="tile icon-card" data-key="key-space"><div class="tile-body"><kbd class="key-space"></kbd></div><div class="tile-footer"><code>.key-space</code></div></div>
+                    <div class="tile icon-card" data-key="key-print-screen"><div class="tile-body"><kbd class="key-print-screen"></kbd></div><div class="tile-footer"><code>.key-print-screen</code></div></div>
+                    <div class="tile icon-card" data-key="key-windows"><div class="tile-body"><kbd class="key-windows"></kbd></div><div class="tile-footer"><code>.key-windows</code></div></div>
+                </div>
+            </div>
+
+            <div class="icon-section" data-section="special">
+                <h3>Special Keys — 32</h3>
+                <div class="icon-grid">
+                    <div class="tile icon-card" data-key="key-dollar"><div class="tile-body"><kbd class="key-dollar"></kbd></div><div class="tile-footer"><code>.key-dollar</code></div></div>
+                    <div class="tile icon-card" data-key="key-plus"><div class="tile-body"><kbd class="key-plus"></kbd></div><div class="tile-footer"><code>.key-plus</code></div></div>
+                    <div class="tile icon-card" data-key="key-hyphen-or-minus"><div class="tile-body"><kbd class="key-hyphen-or-minus"></kbd></div><div class="tile-footer"><code>.key-hyphen-or-minus</code></div></div>
+                    <div class="tile icon-card" data-key="key-asterisk"><div class="tile-body"><kbd class="key-asterisk"></kbd></div><div class="tile-footer"><code>.key-asterisk</code></div></div>
+                    <div class="tile icon-card" data-key="key-slash"><div class="tile-body"><kbd class="key-slash"></kbd></div><div class="tile-footer"><code>.key-slash</code></div></div>
+                    <div class="tile icon-card" data-key="key-equal"><div class="tile-body"><kbd class="key-equal"></kbd></div><div class="tile-footer"><code>.key-equal</code></div></div>
+                    <div class="tile icon-card" data-key="key-percent"><div class="tile-body"><kbd class="key-percent"></kbd></div><div class="tile-footer"><code>.key-percent</code></div></div>
+                    <div class="tile icon-card" data-key="key-double-quotes"><div class="tile-body"><kbd class="key-double-quotes"></kbd></div><div class="tile-footer"><code>.key-double-quotes</code></div></div>
+                    <div class="tile icon-card" data-key="key-single-quotes"><div class="tile-body"><kbd class="key-single-quotes"></kbd></div><div class="tile-footer"><code>.key-single-quotes</code></div></div>
+                    <div class="tile icon-card" data-key="key-number-sign"><div class="tile-body"><kbd class="key-number-sign"></kbd></div><div class="tile-footer"><code>.key-number-sign</code></div></div>
+                    <div class="tile icon-card" data-key="key-at"><div class="tile-body"><kbd class="key-at"></kbd></div><div class="tile-footer"><code>.key-at</code></div></div>
+                    <div class="tile icon-card" data-key="key-ampersand"><div class="tile-body"><kbd class="key-ampersand"></kbd></div><div class="tile-footer"><code>.key-ampersand</code></div></div>
+                    <div class="tile icon-card" data-key="key-underscore"><div class="tile-body"><kbd class="key-underscore"></kbd></div><div class="tile-footer"><code>.key-underscore</code></div></div>
+                    <div class="tile icon-card" data-key="key-paren-left"><div class="tile-body"><kbd class="key-paren-left"></kbd></div><div class="tile-footer"><code>.key-paren-left</code></div></div>
+                    <div class="tile icon-card" data-key="key-paren-right"><div class="tile-body"><kbd class="key-paren-right"></kbd></div><div class="tile-footer"><code>.key-paren-right</code></div></div>
+                    <div class="tile icon-card" data-key="key-comma"><div class="tile-body"><kbd class="key-comma"></kbd></div><div class="tile-footer"><code>.key-comma</code></div></div>
+                    <div class="tile icon-card" data-key="key-period"><div class="tile-body"><kbd class="key-period"></kbd></div><div class="tile-footer"><code>.key-period</code></div></div>
+                    <div class="tile icon-card" data-key="key-semicolon"><div class="tile-body"><kbd class="key-semicolon"></kbd></div><div class="tile-footer"><code>.key-semicolon</code></div></div>
+                    <div class="tile icon-card" data-key="key-colon"><div class="tile-body"><kbd class="key-colon"></kbd></div><div class="tile-footer"><code>.key-colon</code></div></div>
+                    <div class="tile icon-card" data-key="key-question"><div class="tile-body"><kbd class="key-question"></kbd></div><div class="tile-footer"><code>.key-question</code></div></div>
+                    <div class="tile icon-card" data-key="key-exclamation"><div class="tile-body"><kbd class="key-exclamation"></kbd></div><div class="tile-footer"><code>.key-exclamation</code></div></div>
+                    <div class="tile icon-card" data-key="key-backslash"><div class="tile-body"><kbd class="key-backslash"></kbd></div><div class="tile-footer"><code>.key-backslash</code></div></div>
+                    <div class="tile icon-card" data-key="key-bar"><div class="tile-body"><kbd class="key-bar"></kbd></div><div class="tile-footer"><code>.key-bar</code></div></div>
+                    <div class="tile icon-card" data-key="key-brace-left"><div class="tile-body"><kbd class="key-brace-left"></kbd></div><div class="tile-footer"><code>.key-brace-left</code></div></div>
+                    <div class="tile icon-card" data-key="key-brace-right"><div class="tile-body"><kbd class="key-brace-right"></kbd></div><div class="tile-footer"><code>.key-brace-right</code></div></div>
+                    <div class="tile icon-card" data-key="key-less"><div class="tile-body"><kbd class="key-less"></kbd></div><div class="tile-footer"><code>.key-less</code></div></div>
+                    <div class="tile icon-card" data-key="key-greater"><div class="tile-body"><kbd class="key-greater"></kbd></div><div class="tile-footer"><code>.key-greater</code></div></div>
+                    <div class="tile icon-card" data-key="key-bracket-left"><div class="tile-body"><kbd class="key-bracket-left"></kbd></div><div class="tile-footer"><code>.key-bracket-left</code></div></div>
+                    <div class="tile icon-card" data-key="key-bracket-right"><div class="tile-body"><kbd class="key-bracket-right"></kbd></div><div class="tile-footer"><code>.key-bracket-right</code></div></div>
+                    <div class="tile icon-card" data-key="key-grave"><div class="tile-body"><kbd class="key-grave"></kbd></div><div class="tile-footer"><code>.key-grave</code></div></div>
+                    <div class="tile icon-card" data-key="key-circumflex"><div class="tile-body"><kbd class="key-circumflex"></kbd></div><div class="tile-footer"><code>.key-circumflex</code></div></div>
+                    <div class="tile icon-card" data-key="key-tilde"><div class="tile-body"><kbd class="key-tilde"></kbd></div><div class="tile-footer"><code>.key-tilde</code></div></div>
+                </div>
+            </div>
+
+            <div class="icon-section" data-section="functions">
+                <h3>Function Keys (F1–F12) — 12</h3>
+                <div class="icon-grid">
+                    <div class="tile icon-card" data-key="key-f1"><div class="tile-body"><kbd class="key-f1"></kbd></div><div class="tile-footer"><code>.key-f1</code></div></div>
+                    <div class="tile icon-card" data-key="key-f2"><div class="tile-body"><kbd class="key-f2"></kbd></div><div class="tile-footer"><code>.key-f2</code></div></div>
+                    <div class="tile icon-card" data-key="key-f3"><div class="tile-body"><kbd class="key-f3"></kbd></div><div class="tile-footer"><code>.key-f3</code></div></div>
+                    <div class="tile icon-card" data-key="key-f4"><div class="tile-body"><kbd class="key-f4"></kbd></div><div class="tile-footer"><code>.key-f4</code></div></div>
+                    <div class="tile icon-card" data-key="key-f5"><div class="tile-body"><kbd class="key-f5"></kbd></div><div class="tile-footer"><code>.key-f5</code></div></div>
+                    <div class="tile icon-card" data-key="key-f6"><div class="tile-body"><kbd class="key-f6"></kbd></div><div class="tile-footer"><code>.key-f6</code></div></div>
+                    <div class="tile icon-card" data-key="key-f7"><div class="tile-body"><kbd class="key-f7"></kbd></div><div class="tile-footer"><code>.key-f7</code></div></div>
+                    <div class="tile icon-card" data-key="key-f8"><div class="tile-body"><kbd class="key-f8"></kbd></div><div class="tile-footer"><code>.key-f8</code></div></div>
+                    <div class="tile icon-card" data-key="key-f9"><div class="tile-body"><kbd class="key-f9"></kbd></div><div class="tile-footer"><code>.key-f9</code></div></div>
+                    <div class="tile icon-card" data-key="key-f10"><div class="tile-body"><kbd class="key-f10"></kbd></div><div class="tile-footer"><code>.key-f10</code></div></div>
+                    <div class="tile icon-card" data-key="key-f11"><div class="tile-body"><kbd class="key-f11"></kbd></div><div class="tile-footer"><code>.key-f11</code></div></div>
+                    <div class="tile icon-card" data-key="key-f12"><div class="tile-body"><kbd class="key-f12"></kbd></div><div class="tile-footer"><code>.key-f12</code></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            const link = document.getElementById('kki-stylesheet');
+            const select = document.getElementById('bundle-select');
+            const info = document.getElementById('active-bundle-info');
+            const search = document.getElementById('search-input');
+            const colorPicker = document.getElementById('color-picker');
+            const colorReset = document.getElementById('color-reset');
+            const themeToggle = document.getElementById('theme-toggle');
+            const toast = document.getElementById('toast');
+            const cards = Array.from(document.querySelectorAll('.icon-card'));
+            const sections = Array.from(document.querySelectorAll('.icon-section'));
+            let toastTimer;
+
+            function showToast(text) {
+                toast.textContent = text;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+            }
+
+            select.addEventListener('change', () => {
+                link.href = select.value;
+                info.innerHTML = 'Active stylesheet: <code>' + select.value + '</code>';
+                showToast('Loaded ' + select.value.split('/').pop());
+            });
+
+            search.addEventListener('input', () => {
+                const q = search.value.trim().toLowerCase();
+                for (const card of cards) {
+                    const match = !q || card.dataset.key.includes(q);
+                    card.classList.toggle('hidden', !match);
+                }
+                for (const section of sections) {
+                    const hasVisible = section.querySelector('.icon-card:not(.hidden)') !== null;
+                    section.classList.toggle('hidden', !hasVisible);
+                }
+            });
+
+            colorPicker.addEventListener('input', () => {
+                document.documentElement.style.setProperty('--preview-color', colorPicker.value);
+            });
+
+            colorReset.addEventListener('click', () => {
+                document.documentElement.style.setProperty('--preview-color', 'currentColor');
+                const isDark = document.documentElement.dataset.theme === 'dark';
+                colorPicker.value = isDark ? '#f1f5f9' : '#0f172a';
+            });
+
+            themeToggle.addEventListener('click', () => {
+                const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                document.documentElement.dataset.theme = next;
+                themeToggle.textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
+                if (document.documentElement.style.getPropertyValue('--preview-color') === 'currentColor' || !document.documentElement.style.getPropertyValue('--preview-color')) {
+                    colorPicker.value = next === 'dark' ? '#f1f5f9' : '#0f172a';
+                }
+            });
+
+            for (const card of cards) {
+                card.addEventListener('click', () => {
+                    const snippet = `<kbd class="${card.dataset.key}"></kbd>`;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(snippet).then(
+                            () => showToast('Copied: ' + snippet),
+                            () => showToast(snippet)
+                        );
+                    } else {
+                        showToast(snippet);
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
