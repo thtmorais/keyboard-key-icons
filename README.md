@@ -9,7 +9,8 @@
     <a href="https://www.npmjs.com/package/keyboard-key-icons"><img src="https://img.shields.io/npm/dm/keyboard-key-icons?label=downloads&logo=npm&color=cb3837" alt="npm downloads" /></a>
     <a href="https://github.com/thtmorais/keyboard-key-icons/releases"><img src="https://img.shields.io/github/v/release/thtmorais/keyboard-key-icons?logo=github&sort=semver" alt="latest release" /></a>
     <a href="LICENSE.md"><img src="https://img.shields.io/github/license/thtmorais/keyboard-key-icons" alt="MIT license" /></a>
-    <a href="https://github.com/thtmorais/keyboard-key-icons/actions/workflows/deploy.yml"><img src="https://github.com/thtmorais/keyboard-key-icons/actions/workflows/deploy.yml/badge.svg" alt="GitHub Pages deployment" /></a>
+    <a href="https://github.com/thtmorais/keyboard-key-icons/stargazers"><img src="https://img.shields.io/github/stars/thtmorais/keyboard-key-icons?logo=github" alt="GitHub stars" /></a>
+    <a href="https://github.com/thtmorais/keyboard-key-icons/forks"><img src="https://img.shields.io/github/forks/thtmorais/keyboard-key-icons?logo=github" alt="GitHub forks" /></a>
   </p>
   <p>
     <a href="https://thtmorais.github.io/keyboard-key-icons/"><strong>Live Demo &amp; Documentation &rarr;</strong></a>
