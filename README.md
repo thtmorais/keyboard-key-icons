@@ -229,7 +229,7 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
 <kbd class="key-c key-3x text-primary"></kbd>
 ```
 
-> **Note:** Any Bootstrap `text-*` class or CSS `color` property tints the icons dynamically via `currentColor` and `mask-image`. You can test coloring live on the [GitHub Pages demo](https://thtmorais.github.io/keyboard-key-icons/).
+> **Note:** Any Bootstrap `text-*` class or CSS `color` property tints the icons dynamically via `currentColor` and `mask-image`. You can test coloring live on the [GitHub Pages](https://thtmorais.github.io/keyboard-key-icons/).
 
 ## Available Icons
 
