@@ -20,6 +20,7 @@
 ## Features
 
 - 105 original SVG keyboard key icons
+- Full bundle and modular per-category stylesheets (alphabetic, numbers, commands, special, functions)
 - Pure CSS with `mask-image`; no external font files
 - Compatible with `<kbd>`, `<i>`, and `<span>`
 - Relative and literal sizing utilities
@@ -51,6 +52,41 @@ You can also load the stylesheet directly from a CDN:
 <link
   rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/keyboard-key-icons/src/css/keyboard-key-icons.min.css"
+/>
+```
+
+#### Modular bundles (by category)
+
+Each category stylesheet is self-contained (includes the base rules, `<kbd>` reset, and all sizing classes) and can be used alone or combined with others to keep your bundle smaller:
+
+| Category | Icons | Stylesheet | Package export |
+| :--- | :---: | :--- | :--- |
+| All icons | 105 | `src/css/keyboard-key-icons.min.css` | `keyboard-key-icons` |
+| Alphabetic (A–Z) | 26 | `src/css/keyboard-key-icons-alphabetic.min.css` | `keyboard-key-icons/alphabetic` |
+| Numbers (0–9) | 10 | `src/css/keyboard-key-icons-numbers.min.css` | `keyboard-key-icons/numbers` |
+| Commands | 25 | `src/css/keyboard-key-icons-commands.min.css` | `keyboard-key-icons/commands` |
+| Special | 32 | `src/css/keyboard-key-icons-special.min.css` | `keyboard-key-icons/special` |
+| Functions (F1–F12) | 12 | `src/css/keyboard-key-icons-functions.min.css` | `keyboard-key-icons/functions` |
+
+Non-minified `.css` counterparts are available alongside every `.min.css` file.
+
+Example with a bundler (importing only numbers and function keys):
+
+```js
+import 'keyboard-key-icons/numbers';
+import 'keyboard-key-icons/functions';
+```
+
+Example from a CDN:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/keyboard-key-icons/src/css/keyboard-key-icons-numbers.min.css"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/keyboard-key-icons/src/css/keyboard-key-icons-functions.min.css"
 />
 ```
 

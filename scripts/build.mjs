@@ -5,8 +5,9 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const SVG_DIR = resolve(ROOT, 'src/svg');
-const CSS_PATH = resolve(ROOT, 'src/css/keyboard-key-icons.css');
-const CSS_MIN_PATH = resolve(ROOT, 'src/css/keyboard-key-icons.min.css');
+const CSS_DIR = resolve(ROOT, 'src/css');
+const CSS_PATH = resolve(CSS_DIR, 'keyboard-key-icons.css');
+const CSS_MIN_PATH = resolve(CSS_DIR, 'keyboard-key-icons.min.css');
 
 // Normalized upright geometric sans-serif stroke glyph library
 // (cap height: y=0..14, x-height: y=4.5..14).
@@ -422,7 +423,7 @@ function buildAllIcons() {
             svg: makeSvg(w, renderTextGroup(ch, { w, targetH: 11.2, sw: 1.5, baselineY: 25.6, maxW: 19 })),
         });
     }
-    groups.push({ title: 'Alphabetic Keys (A-Z)', items: alpha });
+    groups.push({ slug: 'alphabetic', title: 'Alphabetic Keys (A-Z)', items: alpha });
 
     // 2. Number Keys (0-9)
     const nums = [];
@@ -435,7 +436,7 @@ function buildAllIcons() {
             svg: makeSvg(w, renderTextGroup(name, { w, targetH: 11.2, sw: 1.5, baselineY: 25.6, maxW: 19 })),
         });
     }
-    groups.push({ title: 'Number Keys (0-9)', items: nums });
+    groups.push({ slug: 'numbers', title: 'Number Keys (0-9)', items: nums });
 
     // 3. Command Keys (25)
     const commandOrder = [
@@ -449,7 +450,7 @@ function buildAllIcons() {
         const built = COMMAND_BUILDERS[name]();
         return { name, w: built.w, svg: built.svg };
     });
-    groups.push({ title: 'Command Keys', items: commands });
+    groups.push({ slug: 'commands', title: 'Command Keys', items: commands });
 
     // 4. Special Keys (32)
     const specialOrder = [
@@ -494,7 +495,7 @@ function buildAllIcons() {
         );
         return { name, w, svg };
     });
-    groups.push({ title: 'Special Keys', items: specials });
+    groups.push({ slug: 'special', title: 'Special Keys', items: specials });
 
     // 5. Function Keys (F1-F12)
     const funcs = [];
@@ -519,7 +520,7 @@ function buildAllIcons() {
             ),
         });
     }
-    groups.push({ title: 'Function Keys', items: funcs });
+    groups.push({ slug: 'functions', title: 'Function Keys', items: funcs });
 
     return groups;
 }
@@ -647,9 +648,22 @@ for (const group of groups) {
     }
 }
 
+mkdirSync(CSS_DIR, { recursive: true });
 writeFileSync(CSS_PATH, buildCss(groups, false), 'utf8');
 writeFileSync(CSS_MIN_PATH, buildCss(groups, true), 'utf8');
 
+const cssFiles = [CSS_PATH, CSS_MIN_PATH];
+for (const group of groups) {
+    const groupPath = resolve(CSS_DIR, `keyboard-key-icons-${group.slug}.css`);
+    const groupMinPath = resolve(CSS_DIR, `keyboard-key-icons-${group.slug}.min.css`);
+    writeFileSync(groupPath, buildCss([group], false), 'utf8');
+    writeFileSync(groupMinPath, buildCss([group], true), 'utf8');
+    cssFiles.push(groupPath, groupMinPath);
+}
+
 const written = readdirSync(SVG_DIR).filter((f) => f.endsWith('.svg')).length;
 console.log(`Generated ${written} SVG files (expected ${totalCount}) in src/svg/`);
-console.log(`Wrote ${CSS_PATH} and ${CSS_MIN_PATH}`);
+console.log(`Generated ${cssFiles.length} CSS files in src/css/ (2 full + ${groups.length * 2} per-category):`);
+for (const file of cssFiles) {
+    console.log(`  - ${file}`);
+}

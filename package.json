@@ -4,6 +4,16 @@
     "description": "A simple, lightweight CSS & SVG icon library for displaying keyboard keys.",
     "main": "src/css/keyboard-key-icons.min.css",
     "style": "src/css/keyboard-key-icons.min.css",
+    "exports": {
+        ".": "./src/css/keyboard-key-icons.min.css",
+        "./alphabetic": "./src/css/keyboard-key-icons-alphabetic.min.css",
+        "./numbers": "./src/css/keyboard-key-icons-numbers.min.css",
+        "./commands": "./src/css/keyboard-key-icons-commands.min.css",
+        "./special": "./src/css/keyboard-key-icons-special.min.css",
+        "./functions": "./src/css/keyboard-key-icons-functions.min.css",
+        "./src/*": "./src/*",
+        "./package.json": "./package.json"
+    },
     "scripts": {
         "build": "node scripts/build.mjs"
     },
