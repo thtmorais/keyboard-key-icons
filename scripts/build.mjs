@@ -266,9 +266,13 @@ function renderSymbolGroup(
     return `<g transform="translate(${fmt(x0)},${fmt(y0)}) scale(${fmt(scale)})" stroke="currentColor" stroke-width="${fmt(sw / scale)}" stroke-linecap="round" stroke-linejoin="round">${content}</g>`;
 }
 
-function makeSvg(w, body) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${H}" fill="none">${keycapFrame(w)}${body}</svg>`;
+function makeSvg(w, body, h = H) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" fill="none">${keycapFrame(w)}${body}</svg>`;
     return formatSvg(svg);
+}
+
+function makeCustomSvg(w, h, content) {
+    return formatSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" fill="none">${content}</svg>`);
 }
 
 function formatSvg(svg) {
@@ -300,6 +304,19 @@ const COMMAND_BUILDERS = {
     enter: () => {
         const w = 50;
         return { w, svg: makeSvg(w, renderTextGroup('Enter', { w, targetH: 6.4, gap: 1.35, sw: 0.96, baselineY: 26.0, maxW: 33 })) };
+    },
+    'enter-iso': () => {
+        const w = 36;
+        const h = 48;
+        // Classic inverted-L ISO/ABNT2 Enter keycap (top-left-lit 3D style matching our keycap system).
+        const outer = 'M5.5 1H30.5A4.5 4.5 0 0 1 35 5.5V42.5A4.5 4.5 0 0 1 30.5 47H13A4.5 4.5 0 0 1 8.5 42.5V27A3.5 3.5 0 0 0 5 23.5H4.5A3.5 3.5 0 0 1 1 20V5.5A4.5 4.5 0 0 1 5.5 1Z';
+        const inner = 'M7 2.6H28.4A2.4 2.4 0 0 1 30.8 5V39.4A2.4 2.4 0 0 1 28.4 41.8H14.5A2.4 2.4 0 0 1 12.1 39.4V22.8A3.2 3.2 0 0 0 8.9 19.6H7A2.4 2.4 0 0 1 4.6 17.2V5A2.4 2.4 0 0 1 7 2.6Z';
+        const rightBottomBevel = 'M30.1 3.3L32.3 1.38A4.5 4.5 0 0 1 35 5.5V42.5A4.5 4.5 0 0 1 30.5 47H13A4.5 4.5 0 0 1 9.82 45.68L12.8 41.1A2.4 2.4 0 0 0 14.5 41.8H28.4A2.4 2.4 0 0 0 30.8 39.4V5A2.4 2.4 0 0 0 30.1 3.3Z';
+        const notchBevel = 'M5.3 18.9L2.03 22.47A3.5 3.5 0 0 0 4.5 23.5H5A3.5 3.5 0 0 1 8.5 27L12.1 22.8A3.2 3.2 0 0 0 8.9 19.6H7A2.4 2.4 0 0 1 5.3 18.9Z';
+        const frame = `<path d="${rightBottomBevel}" fill="currentColor"/><path d="${notchBevel}" fill="currentColor"/><path d="${outer}" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/><path d="${inner}" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>`;
+        const label = renderTextGroup('Enter', { w, targetH: 4.9, gap: 0.95, sw: 0.8, cx: 13.9, baselineY: 13.7, maxW: 13.8 });
+        const arrow = '<path d="M28.2 9.1V12.1H23.9" stroke="currentColor" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.9 12.1L24.4 10.45V13.75Z" fill="currentColor"/>';
+        return { w, h, svg: makeCustomSvg(w, h, frame + label + arrow) };
     },
     alt: () => {
         const w = 34;
@@ -444,9 +461,9 @@ function buildAllIcons() {
     }
     groups.push({ slug: 'numbers', title: 'Number Keys (0-9)', items: nums });
 
-    // 3. Command Keys (25)
+    // 3. Command Keys (26)
     const commandOrder = [
-        'enter', 'alt', 'ctrl', 'fn', 'tab',
+        'enter', 'enter-iso', 'alt', 'ctrl', 'fn', 'tab',
         'caps-lock', 'shift', 'backspace', 'insert', 'home',
         'delete', 'end', 'esc', 'command', 'option',
         'num-lock', 'arrow-up', 'arrow-down', 'arrow-left', 'arrow-right',
@@ -454,7 +471,7 @@ function buildAllIcons() {
     ];
     const commands = commandOrder.map((name) => {
         const built = COMMAND_BUILDERS[name]();
-        return { name, w: built.w, svg: built.svg };
+        return { name, w: built.w, h: built.h, svg: built.svg };
     });
     groups.push({ slug: 'commands', title: 'Command Keys', items: commands });
 
@@ -501,6 +518,7 @@ function buildAllIcons() {
         );
         return { name, w, svg };
     });
+    specials.push({ name: 'blank', w: 34, svg: makeSvg(34, '') });
     groups.push({ slug: 'special', title: 'Special Keys', items: specials });
 
     // 5. Function Keys (F1-F12)
@@ -614,8 +632,8 @@ kbd[class*=" key-"] {
     const sectionsPretty = groups
         .map(({ title, items }) => {
             const rules = items
-                .map(({ name, w, svg }) => {
-                    const ratio = w / H;
+                .map(({ name, w, h, svg }) => {
+                    const ratio = w / (h ?? H);
                     const ratioLine = ratio !== 1 ? `\n    --key-ratio: ${fmt(ratio)};` : '';
                     return `.key-${name} {${ratioLine}\n    --key-icon: ${encodeSvgDataUri(svg)};\n}`;
                 })

@@ -1,6 +1,8 @@
 CHANGELOG
 ---
 
+### [1.0.3] - Added blank (.key-blank) and ISO Enter (.key-enter-iso) key icons to the special, commands, and full stylesheets - (GitLab: [thtmorais](https://gitlab.com/thtmorais) / GitHub: [thtmorais](https://github.com/thtmorais))
+
 ### [1.0.2] - Added Ç (.key-c-cedilla) key icon to the alphabetic and full stylesheets - (GitLab: [thtmorais](https://gitlab.com/thtmorais) / GitHub: [thtmorais](https://github.com/thtmorais))
 
 ### [1.0.1] - Added modular per-category CSS bundles (alphabetic, numbers, commands, special, functions), package subpath exports, and removed static demo files - (GitLab: [thtmorais](https://gitlab.com/thtmorais) / GitHub: [thtmorais](https://github.com/thtmorais))

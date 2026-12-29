@@ -19,7 +19,7 @@
 
 ## Features
 
-- 106 original SVG keyboard key icons
+- 108 original SVG keyboard key icons
 - Full bundle and modular per-category stylesheets (alphabetic, numbers, commands, special, functions)
 - Pure CSS with `mask-image`; no external font files
 - Compatible with `<kbd>`, `<i>`, and `<span>`
@@ -68,7 +68,7 @@ Each category stylesheet is self-contained (includes the base rules, `<kbd>` res
   </tr>
   <tr>
     <td align="left" width="25%">All icons</td>
-    <td align="center" width="25%">106</td>
+    <td align="center" width="25%">108</td>
     <td align="left" width="25%"><code>src/css/keyboard-key-icons.min.css</code></td>
     <td align="left" width="25%"><code>keyboard-key-icons</code></td>
   </tr>
@@ -86,13 +86,13 @@ Each category stylesheet is self-contained (includes the base rules, `<kbd>` res
   </tr>
   <tr>
     <td align="left" width="25%">Commands</td>
-    <td align="center" width="25%">25</td>
+    <td align="center" width="25%">26</td>
     <td align="left" width="25%"><code>src/css/keyboard-key-icons-commands.min.css</code></td>
     <td align="left" width="25%"><code>keyboard-key-icons/commands</code></td>
   </tr>
   <tr>
     <td align="left" width="25%">Special</td>
-    <td align="center" width="25%">32</td>
+    <td align="center" width="25%">33</td>
     <td align="left" width="25%"><code>src/css/keyboard-key-icons-special.min.css</code></td>
     <td align="left" width="25%"><code>keyboard-key-icons/special</code></td>
   </tr>
@@ -128,7 +128,7 @@ Example from a CDN:
 
 ### Standalone SVGs
 
-All 106 original SVG icons are also available directly in `src/svg/` (for example, `src/svg/key-a.svg`). Using the SVGs as external image files works anywhere that images are supported. Inline the SVG markup when you need to apply `currentColor` directly.
+All 108 original SVG icons are also available directly in `src/svg/` (for example, `src/svg/key-a.svg`). Using the SVGs as external image files works anywhere that images are supported. Inline the SVG markup when you need to apply `currentColor` directly.
 
 ## Basic Usage
 
@@ -419,6 +419,10 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
       <code>.key-enter</code>
     </td>
     <td align="center" width="20%">
+      <img src="src/svg/key-enter-iso.svg" alt=".key-enter-iso" height="44" /><br />
+      <code>.key-enter-iso</code>
+    </td>
+    <td align="center" width="20%">
       <img src="src/svg/key-alt.svg" alt=".key-alt" height="44" /><br />
       <code>.key-alt</code>
     </td>
@@ -430,12 +434,12 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
       <img src="src/svg/key-fn.svg" alt=".key-fn" height="44" /><br />
       <code>.key-fn</code>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="20%">
       <img src="src/svg/key-tab.svg" alt=".key-tab" height="44" /><br />
       <code>.key-tab</code>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="20%">
       <img src="src/svg/key-caps-lock.svg" alt=".key-caps-lock" height="44" /><br />
       <code>.key-caps-lock</code>
@@ -452,12 +456,12 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
       <img src="src/svg/key-insert.svg" alt=".key-insert" height="44" /><br />
       <code>.key-insert</code>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="20%">
       <img src="src/svg/key-home.svg" alt=".key-home" height="44" /><br />
       <code>.key-home</code>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="20%">
       <img src="src/svg/key-delete.svg" alt=".key-delete" height="44" /><br />
       <code>.key-delete</code>
@@ -474,12 +478,12 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
       <img src="src/svg/key-command.svg" alt=".key-command" height="44" /><br />
       <code>.key-command</code>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="20%">
       <img src="src/svg/key-option.svg" alt=".key-option" height="44" /><br />
       <code>.key-option</code>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="20%">
       <img src="src/svg/key-num-lock.svg" alt=".key-num-lock" height="44" /><br />
       <code>.key-num-lock</code>
@@ -496,12 +500,12 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
       <img src="src/svg/key-arrow-left.svg" alt=".key-arrow-left" height="44" /><br />
       <code>.key-arrow-left</code>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="20%">
       <img src="src/svg/key-arrow-right.svg" alt=".key-arrow-right" height="44" /><br />
       <code>.key-arrow-right</code>
     </td>
-  </tr>
-  <tr>
     <td align="center" width="20%">
       <img src="src/svg/key-page-up.svg" alt=".key-page-up" height="44" /><br />
       <code>.key-page-up</code>
@@ -518,10 +522,16 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
       <img src="src/svg/key-print-screen.svg" alt=".key-print-screen" height="44" /><br />
       <code>.key-print-screen</code>
     </td>
+  </tr>
+  <tr>
     <td align="center" width="20%">
       <img src="src/svg/key-windows.svg" alt=".key-windows" height="44" /><br />
       <code>.key-windows</code>
     </td>
+    <td width="20%"></td>
+    <td width="20%"></td>
+    <td width="20%"></td>
+    <td width="20%"></td>
   </tr>
 </table>
 
@@ -669,7 +679,10 @@ You can change the color of the icons by applying a `text-*` (Bootstrap classes)
       <img src="src/svg/key-tilde.svg" alt=".key-tilde" height="44" /><br />
       <code>.key-tilde</code>
     </td>
-    <td width="20%"></td>
+    <td align="center" width="20%">
+      <img src="src/svg/key-blank.svg" alt=".key-blank" height="44" /><br />
+      <code>.key-blank</code>
+    </td>
     <td width="20%"></td>
     <td width="20%"></td>
   </tr>
